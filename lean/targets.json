@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-140950-F07B-KageyA329479BinaryNullPolynomialRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $a(n)$ be the number of distinct polynomials $f\\in\\mathbb{Z}[x]$ of degree exactly $n$, all of whose coefficients belong to $\\{0,1\\}$, such that $3\\mid f(k)$ for every $k\\in\\mathbb{Z}$.\n\nIs it true that for every integer $n\\ge 9$, the following recurrence holds?\n\n$$\n\\begin{aligned}\na(n)={}&2a(n-1)+2a(n-2)-5a(n-3)-2a(n-4)\\\\\n&+10a(n-5)-4a(n-6)-4a(n-7)+8a(n-8).\n\\end{aligned}\n$$",
+          "title": "Kagey’s OEIS A329479 recurrence conjecture for binary null polynomials modulo three",
+          "value": "The recurrence would determine the binary null polynomial counts in all positive degrees from the first eight terms using a fixed linear rule."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的不同整系数多项式 $f\\in\\mathbb{Z}[x]$ 的个数：$f$ 的次数恰为 $n$，所有系数均属于 $\\{0,1\\}$，并且对任意 $k\\in\\mathbb{Z}$ 都有 $3\\mid f(k)$。\n\n是否对每个整数 $n\\ge 9$，均有以下递推式？\n\n$$\n\\begin{aligned}\na(n)={}&2a(n-1)+2a(n-2)-5a(n-3)-2a(n-4)\\\\\n&+10a(n-5)-4a(n-6)-4a(n-7)+8a(n-8).\n\\end{aligned}\n$$",
+          "title": "Kagey 的 OEIS A329479 模 3 二值系数零值多项式计数递推猜想",
+          "value": "该递推式将使所有正次数的二值系数零值多项式计数都能由前八项通过固定线性递推确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "OEIS A329479, revision 25 (18 November 2019), final FORMULA (%F) line beginning “Conjectured recurrence:”; NAME (%N), OFFSET (%O) 1,6, and degree-seven EXAMPLE (%e).",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey is credited in OEIS A329479 (13 November 2019). Revision 25 records the conjectured recurrence. TrureTuring proves the full recurrence in D5.S3.Combinatorics.BinaryNullPolynomials.KageyA329479Recurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6fbf7a2be2fb6b6e75bb09c1105f58ff3cf979c6",
+        "sha256": "da876dbb7f97e4f350b1d750a7c6d7de88c2ef3fce294994bc6b74f629324e4a"
+      },
+      "state": "preparing",
+      "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
+    }
+  }
 }
