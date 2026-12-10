@@ -24,6 +24,30 @@
           "value": "该递推式将使所有正次数的二值系数零值多项式计数都能由前八项通过固定线性递推确定。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first admissible recurrence index nine, the eighth lag is one. The degree-seven examples confirm inclusion of the coefficient at degree seven.",
+        "correspondence": {
+          "conclusion": "For every such index the current count equals the signed integer combination of its eight preceding counts.",
+          "correspondence": "The frozen degree-seven convention, all-integer evaluation quantifier and ordered signed lags each match the fixed OEIS fields and the Lean definition.",
+          "definitions": "The exact-degree monic integer-polynomial subtype has coefficients zero or one and integer evaluations all divisible by three.",
+          "hypotheses": "The inequality n ≥ 9 places all eight lagged indices in the sequence that begins at one. The equality remains the conjectured conclusion for each index in this range.",
+          "reviewer": "site-review-9F4jDrJjsKz4uBTc5S8AfivIkb9g1dZBMC_JH2IUiHY",
+          "scope": "The final conjectured recurrence of A329479 is the obligation. The parity product formulas, order minimality and other moduli are separately identifiable topics.",
+          "source_statement": "OEIS A329479 revision 25 names the degree-exact polynomial count in %N and asks for the recurrence in the final %F line."
+        },
+        "dependencies": "Target.lean imports Mathlib for integer polynomials and cardinalities. The separately prepared citation proof uses the pinned TrureTuring theorem.",
+        "domains": "Degrees, exponents and lagged indices are natural numbers. Polynomial coefficients, evaluation inputs and recurrence arithmetic are in the integers.",
+        "evidence": {
+          "audit_sha256": "569a34dc59a185757121d2e8196c0748980ab6974b835424ae4ca65a6b754c33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c6dd6799244e9e2c6c56d26621c1f7b8d3b38f690d7d587bc38ba162551462e"
+        },
+        "nonvacuity": "The guard allows all indices from nine and the coefficient subtype is finite at each such index. The source displays actual nonempty polynomial counts.",
+        "preparer": "site-publication-7822ca1b5f81714c196b8d4c99d59a7af149c261",
+        "reviewer": "site-review-9F4jDrJjsKz4uBTc5S8AfivIkb9g1dZBMC_JH2IUiHY",
+        "source_sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6",
+        "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "7822ca1b5f81714c196b8d4c99d59a7af149c261",
         "sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
     }
   }
