@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permitted sequence index is one. The recurrence at nine uses this first index as its eighth lag.",
+      "clause": "exact-degree-count",
+      "conclusion": "The count supplied to the recurrence is the cardinality of the defining subtype of distinct degree-n polynomials.",
+      "definitions": "Nat.card counts literal members of the integer-polynomial subtype. Distinct polynomials can have identical evaluation functions modulo three.",
+      "dependencies": "Mathlib supplies Polynomial, Polynomial.natDegree, Polynomial.Monic and Nat.card for this literal cardinality definition.",
+      "hypotheses": "Exact positive degree and a binary leading coefficient force leading coefficient one. Monic therefore restates a property of every counted polynomial.",
+      "nonvacuity": "Each degree-n object is determined by finitely many binary coefficient positions. The six degree-seven examples also exhibit a nonempty case.",
+      "quantifiers": "The count is parameterized by a natural number n. Every index used by the recurrence lies in the positive-degree range of the source.",
+      "scope_and_credit": "The polynomial count comes from the NAME field of Peter Kagey’s OEIS A329479, with exact degree confirmed by the degree-seven example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading coefficient at degree n is one. Coefficients above degree n vanish and satisfy the same disjunction.",
+      "clause": "binary-coefficients",
+      "conclusion": "The encoded count includes polynomials with zero lower coefficients and requires every nonzero coefficient to equal one.",
+      "definitions": "Lean f.coeff i is the integer coefficient of the ith power of x. Its disjunction expresses membership in the set containing zero and one.",
+      "dependencies": "Mathlib provides the coefficient function on integer polynomials. The displayed condition uses integer numeral equality and ordinary disjunction.",
+      "hypotheses": "The coefficient condition constrains each counted polynomial and appears jointly with exact degree, monicness and the evaluation condition.",
+      "nonvacuity": "The allowed values zero and one admit all binary coefficient words before filtering. The source displays six surviving words at degree seven.",
+      "quantifiers": "The universal quantifier covers every natural exponent i, including the constant position and positions above degree n.",
+      "scope_and_credit": "The binary coefficient restriction is part of the OEIS NAME. The unrestricted count referenced by A008776 is a different sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source tests zero, one and two in the degree-seven example. Integer polynomial evaluations respect congruence modulo three.",
+      "clause": "integer-evaluation-divisibility",
+      "conclusion": "The property encoded by the subtype is equivalent to the value of f being zero modulo three on every integer argument.",
+      "definitions": "Polynomial.eval at an integer returns an integer. The left argument of the divisibility relation is the integer three.",
+      "dependencies": "Mathlib provides integer polynomial evaluation and integer divisibility. The frozen definition preserves the source quantifier over integers.",
+      "hypotheses": "The divisibility constraint is a conjunction in the counted subtype. It restricts every evaluation alongside the degree and coefficient conditions.",
+      "nonvacuity": "The source degree-seven example includes x^7 + x^5 + x^3, which vanishes modulo three on each of the three residue classes.",
+      "quantifiers": "The evaluation variable ranges over every integer, including negative integers and zero, separately for every polynomial in the count.",
+      "scope_and_credit": "The universal three-divisibility condition comes from the OEIS NAME. The fixed declaration uses exactly this modulus and condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 9 the eight lagged indices are eight through one. At n = 8 the eighth lag would be zero, outside the published sequence.",
+      "clause": "positive-offset",
+      "conclusion": "OFFSET determines the range in which the conjectured equality is asked. The equality itself is the consequent of the guarded universal proposition.",
+      "definitions": "The first component of OEIS OFFSET 1,6 gives the first sequence index as one. The longest recurrence lag is eight.",
+      "dependencies": "The guarded lag indices use natural subtraction. The bound prevents truncation for all eight subtractions.",
+      "hypotheses": "The bound nine ensures that the current index and every lagged index are at least one, within the supplied sequence domain.",
+      "nonvacuity": "The domain includes n = 9 and every larger integer. The source lists a(1) through a(9) and continues beyond that boundary.",
+      "quantifiers": "The guard applies to every natural n at least nine and therefore to each admissible integer index in the original wording.",
+      "scope_and_credit": "The source formula leaves the starting bound implicit. The starting index convention comes from the positive OFFSET and the eight lags of Kagey’s formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes the first admissible case n = 9. Its premise is false for the earlier positive terms used as initial data.",
+      "clause": "universal-recurrence-claim",
+      "conclusion": "The original yes-or-no question gives the positive equality as the challenge proposition. A proof of this proposition answers the question affirmatively.",
+      "definitions": "The frozen proposition is a guarded universal equality over the count of integer polynomials defined immediately above it.",
+      "dependencies": "Lean uses the ordinary universal quantifier and implication with natural-number order. No outside hypothesis is needed to interpret its domain.",
+      "hypotheses": "The only guard on the recurrence index is 9 ≤ n. Membership in the count already encodes degree, coefficients and all-integer divisibility.",
+      "nonvacuity": "There are infinitely many indices satisfying the guard. A finite check of displayed values would leave an unbounded obligation.",
+      "quantifiers": "Every integer at least nine has a unique natural-number representative. The Lean universal quantifier with its guard covers exactly this range.",
+      "scope_and_credit": "The final OEIS FORMULA line labels the recurrence a conjecture. TrureTuring records the affirmative proof at the separately pinned commit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equality uses a(9) and preceding terms a(8) through a(1). The printed initial values yield the displayed a(9) of 30.",
+      "clause": "signed-eight-lag-equality",
+      "conclusion": "The coefficients in order of lags one through eight are 2, 2, -5, -2, 10, -4, -4 and 8, with the same signs in OEIS and Lean.",
+      "definitions": "Each natural cardinality is cast to the integers before arithmetic. The left-hand side is the integer value of the current count.",
+      "dependencies": "The signed operations are integer addition, subtraction and multiplication applied to casts of natural cardinalities.",
+      "hypotheses": "The guard places every lagged natural index within the positive sequence range. There are no extra assumptions on recurrence coefficients or signs.",
+      "nonvacuity": "The equality constrains a concrete finite polynomial count at every guarded n, including the source’s nonzero initial and later terms.",
+      "quantifiers": "The current term and all eight lagged terms are evaluated at the same arbitrary guarded index n, with lags one through eight.",
+      "scope_and_credit": "The final OEIS FORMULA line supplies this identity. The two preceding even and odd product formulas and recurrence minimality have their own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标为九时第八个滞后下标为一。下标为八时，第八个滞后下标为零，超出所引数列的定义范围。",
+      "clause": "zh-positive-offset-scope",
+      "conclusion": "中文修正文把从九起写成待考察的范围，Lean 在同一范围内把等式列作待证结论。",
+      "definitions": "OEIS 的 OFFSET 第一项给出起始下标一，FORMULA 最末行使用从一到八的滞后。",
+      "dependencies": "范围来自原文偏移和递推的八个下标。Lean 的下标运算用自然数减法且在该范围内不会截断。",
+      "hypotheses": "在自然数下标至少为九的条件下，八个滞后下标都在正整数范围内。",
+      "nonvacuity": "可讨论范围包含九和每个更大的整数，原条目的数据行已经给出起点附近的数列项。",
+      "quantifiers": "中文假设的起点与中文题面中的全称量词配合，覆盖全部至少为九的整数下标。",
+      "scope_and_credit": "Peter Kagey 在 OEIS 第 25 版所录的等式仍是原始猜想，完整肯定解答另引 TrureTuring 的固定声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "七次示例的最高指数为七，连同指数零共有八处位置。高于次数的系数自动为零。",
+      "clause": "zh-degree-convention",
+      "conclusion": "Lean 以次数等于 n 和系数为零或一识别源数列计数对象的系数部分。",
+      "definitions": "整系数多项式的次数恰为 n 时，从指数零到指数 n 共有 n 加一处系数位置。",
+      "dependencies": "Mathlib 的整数多项式、自然次数与取系数运算提供相应定义，基于原文 NAME 与 EXAMPLE 确定次数约定。",
+      "hypotheses": "正次数保证多项式非零。非零首项系数在二值集合中必为一，故首一条件与原定义相符。",
+      "nonvacuity": "每个固定次数的系数选择有限，题源为七次列举六个实际满足所有计数条件的多项式。",
+      "quantifiers": "定义按每个正次数计数。系数谓词遍及所有自然数指数，包含常数项和最高次项。",
+      "scope_and_credit": "原文 COMMENT 将字符串长度写作 n。冻结题面依据 Peter Kagey 的 NAME 和七次示例采用多项式次数 n。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c6dd6799244e9e2c6c56d26621c1f7b8d3b38f690d7d587bc38ba162551462e",
+  "repository": "lean4human/L4H-20261210-140950-F07B-KageyA329479BinaryNullPolynomialRecurrence",
+  "reviewer_operation": "site-review-9F4jDrJjsKz4uBTc5S8AfivIkb9g1dZBMC_JH2IUiHY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 25 provides the counted objects and all-integer divisibility in NAME, the degree convention in NAME and the six degree-seven examples, the positive starting index in OFFSET, and the signed conjectured equality in its final FORMULA line. The two frozen language versions state the same positive universal obligation. With eight lags, OFFSET gives the first admissible index nine. At that index the last lag is one, and for larger indices all the lags are positive. The corrected Chinese assumptions phrase this as the range under consideration. The final FORMULA line supplies the equation to be proved on that range. The earlier parity product identities and the archive questions each have separate statements or scope.",
+  "source_digest": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6",
+  "target_id": "proposition"
+}

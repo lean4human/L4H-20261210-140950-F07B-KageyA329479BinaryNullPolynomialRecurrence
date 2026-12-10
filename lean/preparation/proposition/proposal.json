@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ be the number of distinct polynomials $f\\in\\mathbb{Z}[x]$ of degree exactly $n$",
+      "id": "exact-degree-count",
+      "lean_fragment": "Nat.card {f : Polynomial ℤ //\n    f.natDegree = n ∧ f.Monic",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all of whose coefficients belong to $\\{0,1\\}$",
+      "id": "binary-coefficients",
+      "lean_fragment": "(∀ i : ℕ, f.coeff i = 0 ∨ f.coeff i = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $3\\mid f(k)$ for every $k\\in\\mathbb{Z}$.",
+      "id": "integer-evaluation-divisibility",
+      "lean_fragment": "(∀ k : ℤ, (3 : ℤ) ∣ f.eval k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS sequence starts at index $1$, so the recurrence is asserted from $n=9$ onward.",
+      "id": "positive-offset",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 9 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 9$, the following recurrence holds?",
+      "id": "universal-recurrence-claim",
+      "lean_fragment": "∀ n : ℕ, 9 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&2a(n-1)+2a(n-2)-5a(n-3)-2a(n-4)\\\\\n&+10a(n-5)-4a(n-6)-4a(n-7)+8a(n-8).\n\\end{aligned}\n$$",
+      "id": "signed-eight-lag-equality",
+      "lean_fragment": "(kageyBinaryNullCount n : ℤ) =\n      2 * (kageyBinaryNullCount (n - 1) : ℤ) + 2 * (kageyBinaryNullCount (n - 2) : ℤ) -\n      5 * (kageyBinaryNullCount (n - 3) : ℤ) - 2 * (kageyBinaryNullCount (n - 4) : ℤ) +\n      10 * (kageyBinaryNullCount (n - 5) : ℤ) - 4 * (kageyBinaryNullCount (n - 6) : ℤ) -\n      4 * (kageyBinaryNullCount (n - 7) : ℤ) + 8 * (kageyBinaryNullCount (n - 8) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS 数列从下标 $1$ 开始，因此本题从 $n=9$ 起考察该递推式。",
+      "id": "zh-positive-offset-scope",
+      "lean_fragment": "∀ n : ℕ, 9 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "NAME 与七次多项式示例确定次数约定：$n$ 次多项式有 $n+1$ 个系数位置。",
+      "id": "zh-degree-convention",
+      "lean_fragment": "f.natDegree = n ∧ f.Monic ∧\n    (∀ i : ℕ, f.coeff i = 0 ∨ f.coeff i = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7822ca1b5f81714c196b8d4c99d59a7af149c261",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the literal count of degree-exact integer polynomials and asserts the signed eight-lag equality at every index from nine.",
+      "credit": "Peter Kagey is credited in OEIS A329479, revision 25 of 18 November 2019. TrureTuring supplies the full positive proof in its separately pinned declaration.",
+      "motivation": "A fixed recurrence would determine the polynomial counts in every positive degree from the first eight terms of A329479.",
+      "statement": "For every positive integer $n$, let $a(n)$ be the number of distinct polynomials $f\\in\\mathbb{Z}[x]$ of degree exactly $n$, all of whose coefficients belong to $\\{0,1\\}$, such that $3\\mid f(k)$ for every $k\\in\\mathbb{Z}$.\n\nIs it true that for every integer $n\\ge 9$, the following recurrence holds?\n\n$$\n\\begin{aligned}\na(n)={}&2a(n-1)+2a(n-2)-5a(n-3)-2a(n-4)\\\\\n&+10a(n-5)-4a(n-6)-4a(n-7)+8a(n-8).\n\\end{aligned}\n$$",
+      "title": "Kagey’s OEIS A329479 recurrence conjecture for binary null polynomials modulo three"
+    },
+    "zh": {
+      "contribution": "Lean 直接计数次数恰为给定值且满足二值系数和整点模三零值条件的整系数多项式，并把所有下标至少为九的有符号等式写成全称命题。",
+      "credit": "OEIS A329479 第 25 版署名 Peter Kagey，并记载递推猜想。完整的正方向形式化证明来自另行固定版本的 TrureTuring 声明。",
+      "motivation": "若该八阶递推成立，A329479 的前八项便可确定每个正次数对应的多项式计数。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的不同整系数多项式 $f\\in\\mathbb{Z}[x]$ 的个数：$f$ 的次数恰为 $n$，所有系数均属于 $\\{0,1\\}$，并且对任意 $k\\in\\mathbb{Z}$ 都有 $3\\mid f(k)$。\n\n是否对每个整数 $n\\ge 9$，均有以下递推式？\n\n$$\n\\begin{aligned}\na(n)={}&2a(n-1)+2a(n-2)-5a(n-3)-2a(n-4)\\\\\n&+10a(n-5)-4a(n-6)-4a(n-7)+8a(n-8).\n\\end{aligned}\n$$",
+      "title": "Kagey 的 OEIS A329479 模 3 二值系数零值多项式计数递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-140950-F07B-KageyA329479BinaryNullPolynomialRecurrence",
+  "review_scope": {
+    "boundary_cases": "At the first admissible recurrence index nine, the eighth lag is one. The degree-seven examples confirm inclusion of the coefficient at degree seven.",
+    "correspondence": {
+      "conclusion": "For every such index the current count equals the signed integer combination of its eight preceding counts.",
+      "correspondence": "The frozen degree-seven convention, all-integer evaluation quantifier and ordered signed lags each match the fixed OEIS fields and the Lean definition.",
+      "definitions": "The exact-degree monic integer-polynomial subtype has coefficients zero or one and integer evaluations all divisible by three.",
+      "hypotheses": "The inequality n ≥ 9 places all eight lagged indices in the sequence that begins at one. The equality remains the conjectured conclusion for each index in this range.",
+      "reviewer": "site-review-9F4jDrJjsKz4uBTc5S8AfivIkb9g1dZBMC_JH2IUiHY",
+      "scope": "The final conjectured recurrence of A329479 is the obligation. The parity product formulas, order minimality and other moduli are separately identifiable topics.",
+      "source_statement": "OEIS A329479 revision 25 names the degree-exact polynomial count in %N and asks for the recurrence in the final %F line."
+    },
+    "dependencies": "Target.lean imports Mathlib for integer polynomials and cardinalities. The separately prepared citation proof uses the pinned TrureTuring theorem.",
+    "domains": "Degrees, exponents and lagged indices are natural numbers. Polynomial coefficients, evaluation inputs and recurrence arithmetic are in the integers.",
+    "nonvacuity": "The guard allows all indices from nine and the coefficient subtype is finite at each such index. The source displays actual nonempty polynomial counts.",
+    "preparer": "site-publication-7822ca1b5f81714c196b8d4c99d59a7af149c261",
+    "reviewer": "site-review-9F4jDrJjsKz4uBTc5S8AfivIkb9g1dZBMC_JH2IUiHY",
+    "source_sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6",
+    "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A329479, revision 25 (18 November 2019), final FORMULA (%F) line beginning “Conjectured recurrence:”; NAME (%N), OFFSET (%O) 1,6, and degree-seven EXAMPLE (%e).",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey is credited in OEIS A329479 (13 November 2019). Revision 25 records the conjectured recurrence. TrureTuring proves the full recurrence in D5.S3.Combinatorics.BinaryNullPolynomials.KageyA329479Recurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "7822ca1b5f81714c196b8d4c99d59a7af149c261",
+    "sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6"
+  },
+  "source_digest": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6",
+  "sources": {
+    "README.md": {
+      "sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def kageyBinaryNullCount (n : ℕ) : ℕ :=\n  Nat.card {f : Polynomial ℤ //\n    f.natDegree = n ∧ f.Monic ∧\n    (∀ i : ℕ, f.coeff i = 0 ∨ f.coeff i = 1) ∧\n    (∀ k : ℤ, (3 : ℤ) ∣ f.eval k)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 9 ≤ n →\n    (kageyBinaryNullCount n : ℤ) =\n      2 * (kageyBinaryNullCount (n - 1) : ℤ) + 2 * (kageyBinaryNullCount (n - 2) : ℤ) -\n      5 * (kageyBinaryNullCount (n - 3) : ℤ) - 2 * (kageyBinaryNullCount (n - 4) : ℤ) +\n      10 * (kageyBinaryNullCount (n - 5) : ℤ) - 4 * (kageyBinaryNullCount (n - 6) : ℤ) -\n      4 * (kageyBinaryNullCount (n - 7) : ℤ) + 8 * (kageyBinaryNullCount (n - 8) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
+  },
+  "target_id": "proposition"
+}
