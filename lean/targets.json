@@ -31,8 +31,8 @@
         "locator": "OEIS A329479, revision 25 (18 November 2019), final FORMULA (%F) line beginning “Conjectured recurrence:”; NAME (%N), OFFSET (%O) 1,6, and degree-seven EXAMPLE (%e).",
         "path": "README.md",
         "prior_credit": "Peter Kagey is credited in OEIS A329479 (13 November 2019). Revision 25 records the conjectured recurrence. TrureTuring proves the full recurrence in D5.S3.Combinatorics.BinaryNullPolynomials.KageyA329479Recurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "6fbf7a2be2fb6b6e75bb09c1105f58ff3cf979c6",
-        "sha256": "da876dbb7f97e4f350b1d750a7c6d7de88c2ef3fce294994bc6b74f629324e4a"
+        "revision": "7822ca1b5f81714c196b8d4c99d59a7af149c261",
+        "sha256": "4463810c779f3717c24e05e9482051495d8ba20f43101f880092449c42113fe6"
       },
       "state": "preparing",
       "target_digest": "91e7a3a5c5df280f992ab29cb30fdc347d581159f8f45c32854aa0590419d835"
